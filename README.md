@@ -315,15 +315,3 @@ The backend exposes JSON REST endpoints under the `/api` prefix:
 ## 16. License
 
 This project is licensed under the **ISC License** as specified in `server/package.json`.
-
----
-
-## 17. End-Semester Sprint Deliverables (Sprints 4–6)
-
-Sprint 4–6 planning, technical audits, load-testing benchmarks, security/NoSQL injection verification, and completion tracking are documented in [`05_Sprint_Deliverables/`](./05_Sprint_Deliverables/):
-
-- **Overall Tracking:** [`Sprint_Completion_Summary.pdf`](./05_Sprint_Deliverables/Sprint_Completion_Summary.pdf), [`Sprint_Progress_Tracker.xlsx`](./05_Sprint_Deliverables/Sprint_Progress_Tracker.xlsx), [`Sprint_Review_and_Retrospective.md`](./05_Sprint_Deliverables/Sprint_Review_and_Retrospective.md)
-- **Sprint 4 (Payments & Ticketing):** [`Sprint_4_Plan_and_Execution.md`](./05_Sprint_Deliverables/Sprint_4_Plan_and_Execution.md), [`Razorpay_Webhook_Integration.md`](./05_Sprint_Deliverables/Razorpay_Webhook_Integration.md), [`Ticket_Generation_and_Cryptographic_Verification.md`](./05_Sprint_Deliverables/Ticket_Generation_and_Cryptographic_Verification.md), [`Sprint_4_Test_Cases.xlsx`](./05_Sprint_Deliverables/Sprint_4_Test_Cases.xlsx), [`Sprint_4_Test_Report.pdf`](./05_Sprint_Deliverables/Sprint_4_Test_Report.pdf)
-- **Sprint 5 (WebSockets & QR Attendance):** [`Sprint_5_Plan_and_Execution.md`](./05_Sprint_Deliverables/Sprint_5_Plan_and_Execution.md), [`WebSocket_Announcement_Integration.md`](./05_Sprint_Deliverables/WebSocket_Announcement_Integration.md), [`QR_Attendance_System_Design.md`](./05_Sprint_Deliverables/QR_Attendance_System_Design.md), [`Sprint_5_Test_Cases.xlsx`](./05_Sprint_Deliverables/Sprint_5_Test_Cases.xlsx), [`Sprint_5_Test_Report.pdf`](./05_Sprint_Deliverables/Sprint_5_Test_Report.pdf)
-- **Sprint 6 (Load Testing, Security Audit & Release):** [`Sprint_6_Plan_and_Execution.md`](./05_Sprint_Deliverables/Sprint_6_Plan_and_Execution.md), [`Load_Testing_Report.pdf`](./05_Sprint_Deliverables/Load_Testing_Report.pdf), [`Security_Audit_Report.pdf`](./05_Sprint_Deliverables/Security_Audit_Report.pdf), [`NoSQL_Injection_Test_Cases.xlsx`](./05_Sprint_Deliverables/NoSQL_Injection_Test_Cases.xlsx), [`Final_Release_Checklist.md`](./05_Sprint_Deliverables/Final_Release_Checklist.md)
-- **Execution Evidence & Scripts:** [`05_Sprint_Deliverables/evidence/`](./05_Sprint_Deliverables/evidence/)
