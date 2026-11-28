@@ -1,0 +1,271 @@
+=========================================================
+  EVENTMANAGER - SPRINT 6 LIVE LOAD TESTING HARNESS      
+=========================================================
+Timestamp: 2026-11-28T08:28:16.857Z
+Target Server: http://127.0.0.1:57281
+
+[READ BURST c=10] 150 reqs in 443.82ms | 337.97 req/s | p50=26.99ms p95=43.1ms p99=72.95ms | ok=150/150
+[READ BURST c=25] 150 reqs in 404.57ms | 370.76 req/s | p50=61.57ms p95=92.17ms p99=100.52ms | ok=150/150
+[READ BURST c=50] 150 reqs in 374.74ms | 400.28 req/s | p50=117.94ms p95=133.67ms p99=178.95ms | ok=150/150
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+
+[REG BURST: Sequential Baseline (20 reqs, c=1, seats=10)]
+  Duration=610.32ms | Throughput=32.77 req/s | HTTP={"200":20}
+  Latency: min=16.86 mean=30.51 p50=31.19 p95=37.81 max=37.81 ms
+  Responses: REGISTERED=10, WAITLISTED=10, MongooseVersionErrors=0
+  DB State: totalSeats=10, persistedRegisteredCount=10, registrations.length=20, overbooked=false
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+
+[REG BURST: Moderate Burst (30 reqs, c=10, seats=15)]
+  Duration=212.37ms | Throughput=141.26 req/s | HTTP={"200":30}
+  Latency: min=46.48 mean=66.14 p50=68.01 p95=85.69 max=86.94 ms
+  Responses: REGISTERED=30, WAITLISTED=0, MongooseVersionErrors=0
+  DB State: totalSeats=15, persistedRegisteredCount=4, registrations.length=30, overbooked=false
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+
+[REG BURST: High Burst (60 reqs, c=30, seats=20)]
+  Duration=460.68ms | Throughput=130.24 req/s | HTTP={"200":60}
+  Latency: min=121.91 mean=192.64 p50=205.75 p95=239.96 max=304.54 ms
+  Responses: REGISTERED=60, WAITLISTED=0, MongooseVersionErrors=0
+  DB State: totalSeats=20, persistedRegisteredCount=7, registrations.length=60, overbooked=false
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+
+[DUPLICATE RACE BURST c=10] HTTP 200=10, HTTP 400=0, HTTP 500=0, DB registrations.length=10
+
+Saved structured results to load_test_results.json
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca

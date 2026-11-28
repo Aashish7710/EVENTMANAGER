@@ -1,0 +1,26 @@
+=========================================================
+  EVENTMANAGER - SECURITY & NOSQL INJECTION AUDIT SUITE  
+=========================================================
+Timestamp: 2026-11-28T08:28:23.004Z
+Target Server: http://127.0.0.1:57644
+
+[NSQL-01] (Medium) Login payload email={$ne:null}, password={$ne:null} -> HTTP 500 | UNHANDLED_TYPE_ERROR | Response: {"message":"email.toLowerCase is not a function"}
+[NSQL-02] (Low) Login payload valid email + password={$gt:''} -> HTTP 500 | UNHANDLED_TYPE_ERROR | bcrypt.compare rejects non-string password; response: {"message":"data and hash must be strings"}
+[NSQL-03] (Low) Register payload email={$ne:'x'} -> HTTP 500 | UNHANDLED_TYPE_ERROR | Throws TypeError on email.toLowerCase(); response: {"message":"email.toLowerCase is not a function"}
+[NSQL-04] (High) Query operator injection GET /api/admin/event-data-export?clubId[$ne]=nonexistent -> HTTP 200 | VULNERABLE | Returned 1 event(s) by passing raw $ne operator object into Event.find(filter)
+[NSQL-05] (High) Regex operator injection GET /api/admin/event-data-export?clubId[$regex]=.* -> HTTP 200 | VULNERABLE | Returned 1 event(s) via unvalidated $regex query object (ReDoS/filter bypass risk)
+[NSQL-06] (Low) verify2FA payload email={$ne:null} -> HTTP 500 | UNHANDLED_TYPE_ERROR | Optional chaining email?.toLowerCase() throws TypeError on object; response: {"message":"email?.toLowerCase is not a function"}
+[NSQL-07] (Low) Event registration with object studentId={$ne:null} -> HTTP 500 | CAST_ERROR_REJECTED | Mongoose String cast prevents object persistence; response: {"message":"Event validation failed: registrations.0.userId: Cast to string failed for value \"{ '$ne': null }\" (type O
+[NSQL-08] (Info) GET /api/events/user/:userId with JSON operator string -> HTTP 200 | SAFE_STRING_PARAM | Express treats URL param as literal string; returned 0 records
+[NSQL-09] (Info) PUT /api/auth/profile/:userId with $unset payload inside $set -> HTTP 200 | SANITIZED_BY_$SET | Wrapped inside {$set: updateData}, so $unset is ignored by Mongoose strict schema
+[NSQL-10] (Info) GET /api/clubs/:slug with JSON operator string -> HTTP 404 | SAFE_NOT_FOUND | Treated as literal slug; returned HTTP 404
+[SEC-01] (Critical) Unauthenticated GET /api/admin/dashboard-stats -> HTTP 200 | VULNERABLE | Missing verifyToken & allowRoles('admin') in server/routers/admin.js:19
+[SEC-02] (Critical) Unauthenticated POST /api/admin/coordinators -> HTTP 201 | VULNERABLE | Unauthenticated caller created coordinator account in server/routers/admin.js:28
+[SEC-03] (Critical) Unauthenticated PUT /api/auth/profile/:userId setting role='admin' -> HTTP 200 | VULNERABLE | Role escalated from 'student' to 'admin'; auth.js:24 lacks verifyToken and auth.js:184 only strips password
+[SEC-04] (Critical) POST /api/auth/verify-2fa with email only (no OTP verification) -> HTTP 200 | VULNERABLE | Issued full JWT token without validating any OTP/secret (server/controllers/auth.js:118-144)
+[SEC-05] (High) Unauthenticated POST /api/events and DELETE /api/events/:id -> HTTP 201 | VULNERABLE | server/routers/event.js:15,19 omits verifyToken/allowRoles middleware
+[SEC-06] (Pass) GET /api/auth/me with forged JWT token -> HTTP 401 | PROTECTED | verifyToken middleware correctly rejected forged token with HTTP 401
+[SEC-07] (Pass) GET /api/auth/me with valid student JWT token -> HTTP 200 | PROTECTED | verifyToken accepted valid token and stripped password hash
+[SEC-08] (High) Request with arbitrary Origin + credentials -> HTTP 200 | VULNERABLE | Access-Control-Allow-Origin=https://evil-phishing-site.example, Allow-Credentials=true (server/index.js:43 fallback returns true)
+
+Saved structured audit results to security_audit_results.json

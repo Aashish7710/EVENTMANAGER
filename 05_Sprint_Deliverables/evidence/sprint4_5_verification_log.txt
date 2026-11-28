@@ -1,0 +1,29 @@
+=========================================================
+  SPRINT 4 & 5 FEATURE IMPLEMENTATION VERIFICATION LOG   
+=========================================================
+Timestamp: 2026-11-28T08:28:15.209Z
+Ephemeral Express server listening at http://127.0.0.1:57270
+
+[SETUP] Student Register: HTTP 201, userId=6b0a909fa9ea24ed7ae945a4
+[SETUP] Paid Event Created: HTTP 201, eventId=6b0a909fa9ea24ed7ae945a7, entryFee=199
+
+--- SPRINT 4 VERIFICATION (Payments, Ticket PDF, Verification Hashes) ---
+[S4-CHK-01] POST /api/payment/create-order -> HTTP 404 (Expected 404: endpoint not implemented)
+[S4-CHK-02] POST /api/payment/verify -> HTTP 404 (Expected 404: endpoint not implemented)
+[S4-CHK-03] POST /api/payment/webhook -> HTTP 404 (Expected 404: webhook handler not implemented)
+[S4-CHK-04] GET /api/admin/manual-payments -> HTTP 200, body={"participations":[],"summary":null}
+[S4-CHK-05] POST /api/admin/complete-payout/:eventId -> HTTP 200, body={"success":true,"message":"Payout marked as complete"}
+⚠️ Email warning: SMTP_USER or SMTP_PASS is missing in server/.env
+[S4-CHK-06] POST /api/events/:id/register -> HTTP 200, body={"status":"REGISTERED","message":"Registered successfully","qrCode":"SAMPLE_QR_CODE"}
+            Has ticketPdf? false | Has verificationHash? false | qrCode=SAMPLE_QR_CODE
+
+--- SPRINT 5 VERIFICATION (WebSocket Server, Notifications, QR Scanner) ---
+[S5-CHK-01] GET /api/notifications -> HTTP 404 (Expected 404: route not implemented)
+[S5-CHK-02] PUT /api/notifications/read-all -> HTTP 404 (Expected 404: route not implemented)
+[S5-CHK-03] GET /socket.io/?EIO=4&transport=polling -> HTTP 404 (Expected 404: no Socket.IO server attached)
+[S5-CHK-04] POST /api/events/:id/verify-qr -> HTTP 404 (Expected 404: QR scanner backend endpoint not implemented)
+
+=========================================================
+  VERIFICATION COMPLETE                                  
+=========================================================
+ Failed to send registration email: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca

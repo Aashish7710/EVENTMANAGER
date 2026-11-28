@@ -1,0 +1,155 @@
+{
+  "timestamp": "2026-11-28T08:28:17.632Z",
+  "nodeVersion": "v24.19.0",
+  "catalogReadBenchmarks": [
+    {
+      "endpoint": "GET /api/events",
+      "concurrency": 10,
+      "totalRequests": 150,
+      "okCount": 150,
+      "errorCount": 0,
+      "totalDurationMs": 443.82,
+      "throughputRps": 337.97,
+      "latency": {
+        "count": 150,
+        "minMs": 16.14,
+        "meanMs": 29.1,
+        "p50Ms": 26.99,
+        "p95Ms": 43.1,
+        "p99Ms": 72.95,
+        "maxMs": 74.04
+      }
+    },
+    {
+      "endpoint": "GET /api/events",
+      "concurrency": 25,
+      "totalRequests": 150,
+      "okCount": 150,
+      "errorCount": 0,
+      "totalDurationMs": 404.57,
+      "throughputRps": 370.76,
+      "latency": {
+        "count": 150,
+        "minMs": 39.93,
+        "meanMs": 63.88,
+        "p50Ms": 61.57,
+        "p95Ms": 92.17,
+        "p99Ms": 100.52,
+        "maxMs": 100.88
+      }
+    },
+    {
+      "endpoint": "GET /api/events",
+      "concurrency": 50,
+      "totalRequests": 150,
+      "okCount": 150,
+      "errorCount": 0,
+      "totalDurationMs": 374.74,
+      "throughputRps": 400.28,
+      "latency": {
+        "count": 150,
+        "minMs": 33.87,
+        "meanMs": 117.85,
+        "p50Ms": 117.94,
+        "p95Ms": 133.67,
+        "p99Ms": 178.95,
+        "maxMs": 180.89
+      }
+    }
+  ],
+  "registrationBursts": [
+    {
+      "label": "Sequential Baseline (20 reqs, c=1, seats=10)",
+      "totalSeats": 10,
+      "totalRequests": 20,
+      "concurrency": 1,
+      "totalDurationMs": 610.32,
+      "throughputRps": 32.77,
+      "statusCounts": {
+        "200": 20
+      },
+      "registeredResponses": 10,
+      "waitlistedResponses": 10,
+      "versionErrors": 0,
+      "persistedRegisteredCount": 10,
+      "persistedRegistrationsLen": 20,
+      "persistedRegisteredDocs": 10,
+      "persistedWaitlistedDocs": 10,
+      "overbooked": false,
+      "latency": {
+        "count": 20,
+        "minMs": 16.86,
+        "meanMs": 30.51,
+        "p50Ms": 31.19,
+        "p95Ms": 37.81,
+        "p99Ms": 37.81,
+        "maxMs": 37.81
+      }
+    },
+    {
+      "label": "Moderate Burst (30 reqs, c=10, seats=15)",
+      "totalSeats": 15,
+      "totalRequests": 30,
+      "concurrency": 10,
+      "totalDurationMs": 212.37,
+      "throughputRps": 141.26,
+      "statusCounts": {
+        "200": 30
+      },
+      "registeredResponses": 30,
+      "waitlistedResponses": 0,
+      "versionErrors": 0,
+      "persistedRegisteredCount": 4,
+      "persistedRegistrationsLen": 30,
+      "persistedRegisteredDocs": 30,
+      "persistedWaitlistedDocs": 0,
+      "overbooked": false,
+      "latency": {
+        "count": 30,
+        "minMs": 46.48,
+        "meanMs": 66.14,
+        "p50Ms": 68.01,
+        "p95Ms": 85.69,
+        "p99Ms": 86.94,
+        "maxMs": 86.94
+      }
+    },
+    {
+      "label": "High Burst (60 reqs, c=30, seats=20)",
+      "totalSeats": 20,
+      "totalRequests": 60,
+      "concurrency": 30,
+      "totalDurationMs": 460.68,
+      "throughputRps": 130.24,
+      "statusCounts": {
+        "200": 60
+      },
+      "registeredResponses": 60,
+      "waitlistedResponses": 0,
+      "versionErrors": 0,
+      "persistedRegisteredCount": 7,
+      "persistedRegistrationsLen": 60,
+      "persistedRegisteredDocs": 60,
+      "persistedWaitlistedDocs": 0,
+      "overbooked": false,
+      "latency": {
+        "count": 60,
+        "minMs": 121.91,
+        "meanMs": 192.64,
+        "p50Ms": 205.75,
+        "p95Ms": 239.96,
+        "p99Ms": 304.54,
+        "maxMs": 304.54
+      }
+    }
+  ],
+  "duplicateBurstTest": {
+    "concurrency": 10,
+    "totalRequests": 10,
+    "http200Count": 10,
+    "http400Count": 0,
+    "http500Count": 0,
+    "persistedRegistrationsLen": 10,
+    "persistedRegisteredCount": 1
+  }
+}
