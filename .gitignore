@@ -1,0 +1,7 @@
+
+node_modules/
+.env
+.env.*
+!.env.example
+server/tests/load_test_results.json
+server/tests/security_audit_results.json
