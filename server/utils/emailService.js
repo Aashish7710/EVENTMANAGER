@@ -59,8 +59,12 @@ export const sendEventRegistrationEmail = async ({
   recipientEmail,
   recipientName = "Attendee",
   event,
-  registrationStatus = "REGISTERED",
+   registrationStatus = "REGISTERED",
 }) => {
+  if (process.env.NODE_ENV === "test") {
+    return false;
+  }
+
   try {
     if (!recipientEmail) {
       console.warn("⚠️ Email warning: No recipient email provided for registration notification.");
