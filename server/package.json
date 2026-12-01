@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "test:load": "node tests/load_test_runner.mjs",
+    "test:sprint": "node tests/sprint4_5_verification.mjs"
   },
   "keywords": [],
   "author": "",
