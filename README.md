@@ -1,214 +1,307 @@
 # EVENTMANAGER
 
-EVENTMANAGER is a centralized campus event discovery, club coordination, and student participation platform designed to streamline collegiate extracurricular activities. It replaces fragmented social media notices and bulletin boards with a single, role-aware portal for browsing campus events, managing student clubs, handling registrations, and coordinating administrative oversight.
+EVENTMANAGER is a centralized campus event discovery, club coordination, and student participation platform developed as part of the Software Engineering and Project Management (SEPM) course at Motilal Nehru National Institute of Technology Allahabad.
+
+The platform replaces fragmented social media announcements and bulletin boards with a unified, role-aware portal for browsing campus events, managing student clubs, handling registrations, and coordinating administrative activities.
 
 ---
 
 ## 1. Problem Statement & Motivation
 
-Collegiate extracurricular ecosystems suffer from information fragmentation. Event announcements, club recruitments, registration forms, and schedule updates are typically dispersed across disparate WhatsApp groups, Instagram pages, posters, and email threads. This causes several operational challenges:
+Campus extracurricular activities often suffer from fragmented communication across WhatsApp groups, social media pages, posters, and email threads.
 
-- **Information Loss & Clashes:** Students frequently miss registration deadlines or discover schedule overlaps between major campus events too late.
-- **Administrative Overhead:** Club coordinators struggle with manual participant tracking, Google Sheets management, and chaotic email verification.
-- **Lack of Institutional Visibility:** College administrators and faculty advisors lack real-time visibility into club activity, event engagement numbers, and venue utilization.
+This creates several operational challenges:
 
-EVENTMANAGER addresses these challenges by offering a unified web platform that integrates club directories, event scheduling, dynamic attendee registration, and administrative oversight.
+- Students miss registration deadlines and important event announcements.
+- Club coordinators rely on manual registration tracking and spreadsheets.
+- Students face difficulties discovering relevant clubs and upcoming events.
+- Administrators lack centralized visibility into event participation and club activities.
+
+EVENTMANAGER addresses these challenges through an integrated web application for campus event discovery, registration, club management, and administrative oversight.
 
 ---
 
 ## 2. Project Objectives
 
-- **Centralized Event Discovery:** Provide a searchable, filterable catalog of upcoming, ongoing, and past campus events.
-- **Club Directory & Profiling:** Offer dedicated club profile pages featuring faculty advisors, student coordinators, and social links.
-- **Streamlined Registration:** Support student registrations with customizable form fields and automated capacity-based waitlisting.
-- **Role-Based Workflows:** Deliver distinct interfaces for students (browsing, registration, profile management), club coordinators (event publishing, attendee management), and campus administrators (club approvals, platform analytics).
-- **Communication & Record Keeping:** Facilitate automated email confirmations and centralized event data exports.
+- Provide a centralized and searchable catalog of campus events.
+- Enable students to discover clubs and their activities.
+- Support customizable event registration forms.
+- Provide capacity-based registration and waitlisting.
+- Deliver role-based interfaces for students, club coordinators, and administrators.
+- Facilitate registration confirmations and event participation tracking.
+- Improve maintainability through modular architecture, testing, and technical documentation.
 
 ---
 
-## 3. Implemented Features (Verified in Codebase)
+## 3. Implemented Features
 
-The following capabilities have concrete implementation in the client and server codebases:
+### Authentication & User Management
 
-### Authentication & User Management (`/api/auth`, `/api/users`)
-- **Student Registration & Login:** User account creation with name, email, password (bcrypt hashed), roll number, branch, year, and program (`BTECH`, `MTECH`, etc.).
-- **Session Management:** Secure HTTP-only JWT cookie generation (`jwt`, `token`) alongside JSON payload response.
-- **Profile Retrieval & Update:** Endpoints (`GET /api/auth/me`, `PUT /api/auth/profile/:id`) to inspect and update user profile details without exposing password hashes.
+- Student account registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication and cookie-based session handling.
+- User profile retrieval and modification.
+- Role-based application workflows.
 
-### Event Management (`/api/events`)
-- **Event Catalog:** Listing of campus events sorted chronologically by start time (`GET /api/events`).
-- **Event Lookup:** Resolution by URL-friendly slug or MongoDB ObjectId (`GET /api/events/:slug`).
-- **Event Creation:** Creation of events with title, description, venue, start/end dates, registration deadlines, seat limits, entry fees, and custom registration fields (`POST /api/events`).
-- **Event Registration & Waitlisting:** Student registration tracking (`POST /api/events/:eventId/register`) with automatic seat capacity verification. When total seats are filled, registrants are marked `WAITLISTED`; otherwise `REGISTERED`.
-- **Event Deletion:** Endpoint for event removal (`DELETE /api/events/:id`).
+### Event Discovery & Management
 
-### Club Management (`/api/clubs`)
-- **Club Directory:** Retrieval of registered student clubs with category filtering, logos, and coordinator listings.
-- **Club Details & Slugs:** Auto-generated URL slugs for clean web routing (`/club/:slug`).
+- Centralized event catalog.
+- Event search and filtering.
+- Filtering by event status, organizing club, month, and year.
+- Dynamic year filtering based on available event data.
+- Categorization of live, upcoming, and past events.
+- Event cards displaying event details, venue, schedule, fees, and seat availability.
+- Event creation with customizable registration fields.
+- Event details retrieval using slugs or MongoDB identifiers.
+- Capacity-based registration and waitlisting.
+- Event deletion through administrative workflows.
 
-### Administrative Controls (`/api/admin`)
-- **Platform Analytics:** Real-time statistics aggregation (`GET /api/admin/dashboard/stats`) returning total students, total events, total active clubs, and live events.
-- **Coordinator Management:** Dedicated creation and update endpoints for student club coordinators.
-- **Club Administration:** Full administrative lifecycle for creating, editing, and toggling club active status (`POST /api/admin/clubs`, `PUT /api/admin/clubs/:id`).
-- **Data Export:** Filterable event participation metrics queryable by month, year, and club (`GET /api/admin/events/export`).
+Sequential registration and waitlisting have been successfully tested. Concurrent registration correctness remains an unresolved limitation.
+
+### Club Management
+
+- Centralized student club directory.
+- Club profile pages.
+- Club category filtering.
+- Coordinator and faculty advisor information.
+- Club-specific event discovery.
+
+### Administrative Controls
+
+- Dashboard statistics and platform activity summaries.
+- Club creation and modification.
+- Coordinator management.
+- Club activation and deactivation.
+- Event participation data export.
+
+### Communication & Calendar Integration
+
+- HTML registration confirmation emails.
+- Calendar event export using `.ics` files.
+- Google Calendar event links.
+- Frontend notification interface.
 
 ---
 
-## 4. Partially Implemented & Planned Features
+## 4. Sprint Implementation Status
 
-To maintain strict technical transparency, the following features are present as UI stubs or partial implementations:
-
-| Feature | Current Codebase Status | Remaining Work |
+| Sprint | Focus Area | Current Status |
 | :--- | :--- | :--- |
-| **Razorpay Payment Integration** | Frontend helper exists (`src/utils/razorpay.js`), but backend payment verification route is stubbed. | Implement webhook verification and payment transaction ledger model. |
-| **Google Calendar & ICS Sync** | Client utility (`src/utils/calendar.js`) generates valid `.ics` files and web links; not yet tied to user calendar subscriptions. | Add automated calendar invite attachments to registration emails. |
-| **Real-time Push Notifications** | Frontend references `SocketContext` in `Navbar.jsx`; WebSocket server is not yet attached to Express. | Set up `socket.io` server instance and real-time room dispatching. |
-| **Manual Payout Processing** | Admin route `/api/admin/payout/:eventId` returns a placeholder success JSON. | Integrate financial ledger and payout tracking tables. |
-| **QR Code Check-in** | Registration endpoint returns a mock `SAMPLE_QR_CODE` string. | Implement dynamic JWT-signed QR code generator and attendance scanner view. |
+| Sprint 1–3 | Authentication, event management, club management, and administrative workflows | Major workflows implemented |
+| Sprint 4 | Payment integration and cryptographic ticketing | Partially implemented |
+| Sprint 5 | Real-time notifications and QR attendance | Partially implemented |
+| Sprint 6 | Load testing, security auditing, and release verification | Testing executed; remediation pending |
+
+### Partially Implemented & Deferred Features
+
+| Feature | Current Implementation | Remaining Work |
+| :--- | :--- | :--- |
+| Razorpay Payment Integration | Frontend SDK loader and checkout interface | Backend order creation, payment verification, and webhook processing |
+| PDF Ticket Generation | Registration confirmation and calendar export | PDF generation and ticket download |
+| Cryptographic Ticket Verification | Technical design documented | Signed ticket generation and verification API |
+| Real-time Notifications | Frontend notification and socket context references | Persistent WebSocket server and event dispatch |
+| Manual Payout Processing | Backend placeholder responses | Financial ledger and payout settlement |
+| QR Attendance | Static QR placeholder | Dynamic signed QR codes and attendance scanner |
+| Concurrent Registration | Sequential registration works | Atomic capacity allocation and duplicate prevention |
+
+Proposed designs and placeholder responses are not considered completed functionality.
 
 ---
 
 ## 5. Technology Stack
 
 ### Frontend
-- **Framework:** React 18 / 19 SPA
-- **Build Tool:** Vite
-- **Routing:** React Router v6 (`react-router-dom`)
-- **Styling:** Tailwind CSS (v4 structure)
-- **Icons:** Lucide React (`lucide-react`) & RemixIcon
-- **HTTP Client:** Axios with cookie-credential support
+
+| Technology | Purpose |
+| :--- | :--- |
+| React | Component-based user interface |
+| Vite | Development server and build tooling |
+| React Router | Client-side navigation |
+| Tailwind CSS | Application styling |
+| Lucide React | Interface icons |
+| Axios | REST API communication |
 
 ### Backend
-- **Runtime:** Node.js (ES Module syntax: `"type": "module"`)
-- **Web Framework:** Express.js 5
-- **Database & ODM:** MongoDB with Mongoose ODM (v8)
-- **Authentication & Security:** JSON Web Tokens (`jsonwebtoken`), Bcrypt (`bcrypt`), Cookie Parser (`cookie-parser`), CORS middleware
-- **Email Delivery:** Nodemailer (`nodemailer`) with SMTP transport configuration
+
+| Technology | Purpose |
+| :--- | :--- |
+| Node.js | JavaScript runtime |
+| Express.js | REST API framework |
+| MongoDB | Document-oriented database |
+| Mongoose | Database modeling and validation |
+| JSON Web Tokens | Authentication |
+| bcrypt | Password hashing |
+| Nodemailer | Email communication |
+| Cookie Parser | Cookie handling |
+| CORS | Cross-origin request configuration |
+
+### Testing & Development
+
+| Technology | Purpose |
+| :--- | :--- |
+| MongoDB Memory Server | Isolated database testing |
+| Node.js Test Scripts | Feature verification and load testing |
+| Nodemon | Development server reload |
+| Git & GitHub | Version control and collaboration |
 
 ---
 
 ## 6. Architecture Overview
 
-EVENTMANAGER follows a decoupled, three-tier client-server architecture:
+EVENTMANAGER follows a decoupled three-tier client-server architecture.
 
+```mermaid
+flowchart TD
+    A["Presentation Layer - React, Vite, Tailwind CSS"]
+    B["Application Layer - Node.js and Express"]
+    C["Persistence Layer - MongoDB and Mongoose"]
+    D["Authentication Middleware"]
+    E["Email Service"]
+
+    A -->|REST API Requests| B
+    B -->|JSON Responses| A
+    B --> D
+    B --> E
+    B -->|Database Operations| C
 ```
-┌────────────────────────────────────────────────────────┐
-│                   Presentation Tier                    │
-│       React SPA (Vite) + Tailwind CSS + Lucide         │
-│  Pages: Home, Events, ClubDetails, AdminDashboard, etc.│
-└───────────────────────────┬────────────────────────────┘
-                            │ HTTP / REST (JSON & Cookies)
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                   Application Tier                     │
-│               Node.js + Express.js API                 │
-│  Routers: auth.js, event.js, club.js, admin.js         │
-│  Middleware: auth.js (JWT verification & role guards)   │
-│  Services: emailService.js (Nodemailer SMTP)          │
-└───────────────────────────┬────────────────────────────┘
-                            │ Mongoose ODM
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                   Persistence Tier                     │
-│               MongoDB Document Database                │
-│  Collections: users, events, clubs                     │
-└────────────────────────────────────────────────────────┘
-```
+
+### Presentation Layer
+
+Provides student, club coordinator, and administrative interfaces through reusable React components and route-based pages.
+
+### Application Layer
+
+Processes REST API requests, authentication, registration workflows, administrative operations, and email communication.
+
+### Persistence Layer
+
+Stores user accounts, event information, club details, and registration records using MongoDB and Mongoose schemas.
 
 ---
 
-## 7. Repository Directory Structure
+## 7. Repository Structure
 
-```
+```text
 EVENTMANAGER/
-├── client/                     # Frontend Single Page Application
-│   ├── public/                 # Static assets, logos, fonts
+├── client/
+│   ├── public/
 │   ├── src/
-│   │   ├── Api/                # Axios instance configuration (axios.js)
-│   │   ├── assets/             # SVGs and UI media
-│   │   ├── components/         # Reusable UI components (Navbar, EventCard, etc.)
-│   │   │   ├── skeletons/      # Loading skeletons
-│   │   │   └── ui/             # Primitive UI widgets and icons
-│   │   ├── config/             # Base API URL configuration
-│   │   ├── constants/          # Campus venues and academic programs
-│   │   ├── context/            # Theme, Notification, and Socket providers
-│   │   ├── lib/                # Tailwind class utility (cn helper)
-│   │   ├── pages/              # Route view pages (Home, EventFeed, Admin, etc.)
-│   │   ├── types/              # Type definitions and participation shapes
-│   │   ├── utils/              # Calendar (.ics) and payment helpers
-│   │   ├── App.css
-│   │   ├── App.jsx             # Top-level client router and layout wrapper
-│   │   ├── index.css           # Global Tailwind CSS definitions
-│   │   └── main.jsx            # React root mount point
-│   ├── index.html              # HTML5 entry template
-│   ├── package.json            # Client package manifest & scripts
-│   └── vite.config.js          # Vite build configuration
+│   │   ├── Api/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── config/
+│   │   ├── constants/
+│   │   ├── context/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
 │
-├── server/                     # Backend REST API Service
-│   ├── controllers/            # Request handlers (auth, event, club, admin)
-│   ├── lib/                    # Database connection pool (db.js)
-│   ├── middleware/             # JWT auth & role authorization guards
-│   ├── models/                 # Mongoose schemas (user.js, event.js, club.js)
-│   ├── routers/                # Express router declarations
-│   ├── utils/                  # Token generator & Nodemailer email service
-│   ├── .env.example            # Sample safe environment template
-│   ├── index.js                # Server entry point and middleware assembly
-│   └── package.json            # Server package manifest & scripts
+├── server/
+│   ├── controllers/
+│   ├── lib/
+│   ├── middleware/
+│   ├── models/
+│   ├── routers/
+│   ├── utils/
+│   ├── tests/
+│   │   ├── load_test_runner.mjs
+│   │   ├── sprint4_5_verification.mjs
+│   │   └── README.md
+│   ├── Razorpay_Webhook_Integration.md
+│   ├── Ticket_Generation_and_Cryptographic_Verification.md
+│   ├── index.js
+│   ├── package.json
+│   └── package-lock.json
 │
-└── README.md                   # Repository overview & setup documentation
+├── .gitignore
+└── README.md
 ```
+
+Generated test results, private security audit scripts, local environment files, and newly generated dependencies are excluded from version control.
+
+Previously tracked dependency files may still exist in the repository.
 
 ---
 
 ## 8. Prerequisites
 
-Ensure the following tools are installed on your workstation:
+- Node.js 22.12 or later, preferably a supported LTS release.
+- npm.
+- MongoDB Community Server or MongoDB Atlas.
+- Git.
+- A modern web browser.
 
-- **Node.js:** v18.18.0 or later (v20+ recommended)
-- **npm:** v9.0.0 or later
-- **MongoDB:** A locally running MongoDB instance (e.g., `mongodb://localhost:27017/eventmanager`) or a MongoDB Atlas connection string.
-- **Git:** For version control.
+The December 1, 2026 backend testing environment used Node.js v24.19.0 and npm v11.17.0.
 
 ---
 
 ## 9. Environment Configuration
 
-### Backend Environment (`server/.env`)
-Create a file named `.env` inside the `server/` directory:
+### Backend Configuration
+
+Create a local `server/.env` file.
 
 ```env
-# Server Network Port
 PORT=8000
 NODE_ENV=development
 
-# MongoDB Connection String (Replace with your own credentials)
-# IMPORTANT: Never commit production credentials to version control.
-MONGODB_URI=mongodb://localhost:27017/eventmanager
+MONGODB_URI=mongodb://127.0.0.1:27017/eventmanager
 
-# Authentication Secrets
-JWT_SECRET=your_development_jwt_secret_key_at_least_32_chars_long
+JWT_SECRET=replace_with_a_unique_development_secret
 
-# SMTP Email Configuration (Optional for registration emails)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=465
-SMTP_USER=your_email@domain.com
+SMTP_USER=your_email@example.com
 SMTP_PASS=your_email_app_password
 ```
 
-### Frontend Environment (`client/.env`)
-Create a file named `.env` inside the `client/` directory if connecting to a non-default backend port:
+These values are configuration examples and do not represent working production credentials.
+
+Verify the environment variable names against `server/lib/db.js`, `server/index.js`, and `server/utils/emailService.js` before starting the application.
+
+Use a dedicated development database rather than an existing production database.
+
+### Frontend Configuration
+
+Create a local `client/.env` file if a custom backend configuration is required.
 
 ```env
 VITE_API_BASE_URL=http://localhost:8000/api
 VITE_MAINTENANCE_MODE=false
 ```
 
+Verify the API URL configuration in `client/src/config/` and `client/src/Api/` before changing the default backend address.
+
+### Configuration Security
+
+- Never commit actual `.env` files.
+- Use unique JWT secrets for each environment.
+- Never expose SMTP passwords or database credentials.
+- Remove hardcoded credential fallbacks before production deployment.
+- Rotate any previously exposed credentials.
+
+Credential sanitization and rotation require separate verification before release.
+
 ---
 
-## 10. Installation & Setup Instructions
+## 10. Installation & Execution
 
-### 1. Backend Setup
-Navigate to the `server` directory, install dependencies, and start the development server:
+### Clone the Repository
+
+```bash
+git clone https://github.com/Aashish7710/EVENTMANAGER.git
+cd EVENTMANAGER
+```
+
+### Backend Setup
+
+From the repository root:
 
 ```bash
 cd server
@@ -216,20 +309,19 @@ npm install
 npm start
 ```
 
-*Expected output:*
-```
-Server running on port 8000
-Connecting to MongoDB Atlas...
-MongoDB Connected Successfully
-```
+For development with automatic reload:
 
-For automatic server reload during development (requires `nodemon`):
 ```bash
 npm run dev
 ```
 
-### 2. Frontend Setup
-In a separate terminal, navigate to the `client` directory, install dependencies, and start the Vite development server:
+The configured backend port is normally `8000`.
+
+Ensure MongoDB is running and the database configuration is correct before starting the backend.
+
+### Frontend Setup
+
+Open a separate terminal from the repository root:
 
 ```bash
 cd client
@@ -237,81 +329,305 @@ npm install
 npm run dev
 ```
 
-*Expected output:*
-```
-  VITE v5.x.x  ready in 350 ms
+Open the local URL displayed by Vite, normally:
 
-  ➜  Local:   http://localhost:5173/
-  ➜  Network: use --host to expose
+```text
+http://localhost:5173
 ```
 
-Open `http://localhost:5173` in your web browser to access the portal.
+### Frontend Production Build
+
+```bash
+cd client
+npm run build
+```
+
+### Database Initialization
+
+Configure a dedicated development MongoDB database before running the application.
+
+Mongoose creates collections as records are inserted. Student accounts can be created through the registration workflow.
+
+Administrative and club coordinator accounts require authorized initialization.
+
+A complete reproducible seed-data and administrative account initialization procedure remains a release verification requirement.
+
+Do not use real student records or production credentials as demonstration data.
 
 ---
 
 ## 11. API Overview
 
-The backend exposes JSON REST endpoints under the `/api` prefix:
+The following table summarizes the principal REST API interfaces documented in the project.
 
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Register new student account | No |
-| `POST` | `/api/auth/login` | Authenticate user & issue JWT cookie | No |
-| `POST` | `/api/auth/logout` | Clear auth cookies | Yes |
-| `GET` | `/api/auth/me` | Fetch active authenticated user profile | Yes |
-| `PUT` | `/api/auth/profile/:id` | Update profile information | Yes |
-| `GET` | `/api/events` | List all events (chronological order) | No |
-| `POST` | `/api/events` | Create a new event | Yes |
-| `GET` | `/api/events/:slug` | Retrieve single event by slug or ID | No |
-| `POST` | `/api/events/:eventId/register` | Register student for an event | Optional (Student/Guest) |
-| `DELETE`| `/api/events/:id` | Delete event | Yes (Admin/Lead) |
-| `GET` | `/api/clubs` | List registered student clubs | No |
-| `GET` | `/api/admin/dashboard/stats` | Platform summary statistics | Yes (Admin) |
-| `GET` | `/api/admin/coordinators` | List club coordinators | Yes (Admin) |
-| `POST` | `/api/admin/coordinators` | Create new coordinator account | Yes (Admin) |
-| `GET` | `/api/admin/events/export` | Export event participation data | Yes (Admin) |
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| POST | `/api/auth/register` | Register a student account |
+| POST | `/api/auth/login` | Authenticate a user |
+| POST | `/api/auth/logout` | Clear authentication cookies |
+| GET | `/api/auth/me` | Retrieve authenticated user profile |
+| PUT | `/api/auth/profile/:id` | Update user profile |
+| GET | `/api/events` | Retrieve event catalog |
+| POST | `/api/events` | Create an event |
+| GET | `/api/events/:slug` | Retrieve event details |
+| POST | `/api/events/:eventId/register` | Register for an event |
+| DELETE | `/api/events/:id` | Delete an event |
+| GET | `/api/clubs` | Retrieve club directory |
+| GET | `/api/admin/dashboard/stats` | Retrieve dashboard statistics |
+| GET | `/api/admin/coordinators` | Retrieve coordinators |
+| POST | `/api/admin/coordinators` | Create coordinator account |
+| GET | `/api/admin/events/export` | Export participation data |
 
----
+Refer to the corresponding router and middleware files for actual authentication and authorization requirements.
 
-## 12. Testing Status
-
-- **Automated Testing Suite:** Currently unconfigured in original repository (`npm test` script not initially provided).
-- **Manual API Verification:** End-to-end endpoints for user registration, user authentication, event listing, event creation, and event registration have been executed and verified against a working MongoDB instance.
-- **Static Analysis & Linting:** Codebase audited for module resolution, missing schema declarations, and hardcoded secrets.
+The payment and cryptographic ticket verification endpoints described in the technical design documents are proposed interfaces, not currently implemented APIs.
 
 ---
 
-## 13. Known Limitations
+## 12. Automated Testing
 
-1. **Database Schema Dependencies:** The original upstream repository omitted model definitions in `server/models/user.js` and `server/models/event.js`, which prevented fresh installations from executing database queries until schemas were populated.
-2. **Hardcoded Database String:** Upstream `server/lib/db.js` previously contained a fallback cloud database connection string. This has been flagged for rotation and replaced with strict environment variable resolution.
-3. **Missing Frontend Manifest:** Upstream `client/package.json` was missing script and dependency definitions; running `npm install` directly on the unmodified upstream archive failed without manifest reconstruction.
-4. **Context Provider References:** `client/src/App.jsx` references `ThemeProvider`, `NotificationContext`, and `SocketContext`, which were omitted in the initial upstream commit.
-5. **Partial Payment Workflow:** Online fee payment via Razorpay requires completing server-side webhook signing and transaction verification before paid event registrations can be marked confirmed.
+Backend testing infrastructure uses an isolated MongoDB instance and a local Express application.
+
+### Available Test Scripts
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run test:load` | Catalog performance and concurrent registration testing |
+| `npm run test:sprint` | Sprint 4 and 5 feature verification |
+
+### Running Tests on Windows PowerShell
+
+From the repository root:
+
+```powershell
+cd server
+npm install
+
+$env:NODE_ENV = "test"
+$env:JWT_SECRET = [guid]::NewGuid().ToString() + [guid]::NewGuid().ToString()
+
+npm run test:load
+npm run test:sprint
+```
+
+Use a separate terminal for automated testing to avoid affecting the normal development environment.
+
+Registration email delivery is disabled when `NODE_ENV` is set to `test`.
+
+MongoDB Memory Server may require downloading a compatible MongoDB binary during its first execution.
+
+### Testing Documentation
+
+See [Backend Testing Guide](server/tests/README.md) for additional information.
+
+### Verification Status
+
+- Load testing script: executed successfully on December 1, 2026.
+- Sprint 4–5 verification script: syntax validation completed; runtime re-verification pending.
+- Local security audit: 18 scenarios executed.
+- Complete release regression testing: pending final verification.
+
+Successful script execution does not necessarily indicate that every tested business requirement passed.
 
 ---
 
-## 14. Future Improvements
+## 13. Load Testing Results
 
-- **Attendance Verification:** Dynamic QR code generation for registered students with mobile-friendly scanner for coordinators at event entry gates.
-- **Automated Certificate Generation:** PDF generation pipeline sending verifiable completion/participation certificates upon event conclusion.
-- **WebSocket Push Notifications:** Real-time push updates for sudden venue changes, schedule revisions, or waitlist clearances.
-- **Role-Based Access Control Hardening:** Granular permissions distinguishing Faculty Advisors, Student Club Presidents, and System Administrators.
+**Execution Date:** December 1, 2026
+
+**Environment:** Local Express server with an isolated MongoDB instance.
+
+**Total Benchmark Requests:** 570, excluding setup requests.
+
+### Event Catalog Performance
+
+| Concurrency | Requests | HTTP Success | Throughput (req/s) | p50 (ms) | p95 (ms) | p99 (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 150 | 150/150 | 448.13 | 20.26 | 35.05 | 44.08 |
+| 25 | 150 | 150/150 | 535.50 | 44.79 | 61.87 | 72.21 |
+| 50 | 150 | 150/150 | 552.57 | 84.82 | 111.74 | 128.81 |
+
+All 450 catalog read requests returned HTTP 200.
+
+### Registration Concurrency Testing
+
+| Scenario | Requests | Expected Registrations | Actual Registrations | Status |
+| :--- | ---: | ---: | ---: | :--- |
+| Sequential registration | 20 | 10 | 10 | PASS |
+| Moderate concurrent registration | 30 | 15 | 30 | FAIL |
+| High concurrent registration | 60 | 20 | 60 | FAIL |
+| Concurrent duplicate registration | 10 | 1 | 10 | FAIL |
+
+Sequential registration correctly registered 10 participants and waitlisted the remaining 10.
+
+Concurrent testing identified overbooking, inconsistent registration counters, and duplicate registration defects.
+
+All benchmark requests returned HTTP 200, but three registration scenarios failed their functional correctness criteria.
+
+These results represent local benchmark observations and should not be interpreted as production deployment performance guarantees.
 
 ---
 
-## 15. Contribution & Development Guidelines
+## 14. Security Audit Summary
 
-1. Fork the repository and create your feature branch:
-   ```bash
-   git checkout -b feature/event-analytics
-   ```
-2. Adhere to ES module standards in `server` and modern functional React with Hooks in `client`.
-3. Never commit credentials, `.env` files, or production database connection strings.
-4. Test changes locally before submitting a Pull Request with a clear description of the problem solved.
+A local security audit was executed on December 1, 2026.
+
+| Classification | Scenarios |
+| :--- | ---: |
+| Total scenarios executed | 18 |
+| Flagged potential vulnerabilities | 8 |
+| Safe or protected classifications | 5 |
+| HTTP 500 responses | 5 |
+
+These results represent preliminary automated audit classifications.
+
+Further validation is required to confirm individual findings, authentication setup, authorization behavior, and database state.
+
+The audit harness used a replicated CORS configuration rather than directly importing the production application configuration.
+
+Detailed security findings and reproduction scripts are maintained separately for authorized internal review.
+
+The identified issues must not be considered resolved without implementation changes and successful retesting.
 
 ---
 
-## 16. License
+## 15. Technical Documentation
 
-This project is licensed under the **ISC License** as specified in `server/package.json`.
+| Document | Description |
+| :--- | :--- |
+| [Backend Testing Guide](server/tests/README.md) | Testing environment and available verification commands |
+| [Razorpay Payment & Webhook Integration](server/Razorpay_Webhook_Integration.md) | Current payment implementation boundary and proposed backend architecture |
+| [Ticket Generation & Cryptographic Verification](server/Ticket_Generation_and_Cryptographic_Verification.md) | Proposed PDF ticket generation, signed token verification, and attendance integration |
+
+These documents distinguish implemented functionality, placeholder components, proposed architecture, and deferred requirements.
+
+Additional academic reports, test evidence, and sprint documentation are maintained in the end-semester submission package.
+
+---
+
+## 16. Known Limitations
+
+### Concurrent Registration
+
+Concurrent requests may result in overbooking, duplicate registrations, and inconsistent persisted counters.
+
+Atomic database operations or transactions are required to address these defects.
+
+### Payment Processing
+
+The Razorpay frontend checkout flow exists, but backend order creation, payment verification, webhook processing, and financial reconciliation remain deferred.
+
+### Ticketing & Attendance
+
+PDF ticket generation, cryptographic verification, dynamic QR codes, and automated attendance recording are not implemented.
+
+### Real-time Notifications
+
+Frontend notification interfaces exist, but persistent server-side WebSocket communication remains incomplete.
+
+### Security Hardening
+
+Preliminary audit findings require validation, remediation, and retesting.
+
+Environment configuration and previously exposed credential rotation must be verified before deployment.
+
+### Release Reproducibility
+
+Fresh installation, database initialization, configuration consistency, and full regression testing require final release verification.
+
+---
+
+## 17. Troubleshooting
+
+| Issue | Recommended Action |
+| :--- | :--- |
+| MongoDB connection failure | Verify database availability and connection configuration |
+| Backend port already in use | Stop the conflicting process or update the configured port |
+| Frontend cannot reach backend | Verify backend startup, API URL, and CORS configuration |
+| Authentication failure | Verify JWT configuration and cookie handling |
+| Email delivery failure | Verify SMTP credentials and provider configuration |
+| MongoDB Memory Server startup failure | Check binary download availability and platform compatibility |
+| Unexpected test emails | Ensure `NODE_ENV=test` before executing test scripts |
+| Dependency installation failure | Verify Node.js compatibility and reinstall dependencies |
+
+Do not disable browser security or expose private credentials as a troubleshooting measure.
+
+---
+
+## 18. Future Improvements
+
+- Atomic event registration and capacity management.
+- Reliable duplicate registration prevention.
+- Server-side Razorpay integration.
+- Payment reconciliation and refund handling.
+- Cryptographically signed PDF tickets.
+- Dynamic QR-based attendance verification.
+- Real-time WebSocket announcements.
+- Automated certificate generation.
+- Stronger input validation and authorization controls.
+- Expanded automated regression testing.
+- Continuous integration and reproducible deployment workflows.
+
+---
+
+## 19. Project Team
+
+**Institute:** Motilal Nehru National Institute of Technology Allahabad
+
+**Course:** Software Engineering and Project Management
+
+**Section:** A
+
+**Group:** 04
+
+| Team Member | Registration Number | Major Contribution Areas |
+| :--- | :--- | :--- |
+| Abhijeet Patel | 20243006 | Event management frontend, event discovery and filtering, backend testing infrastructure, sprint verification, load testing, local security auditing, and technical documentation |
+| Adarsh Kumar | 20243010 | Authentication frontend, club management interfaces, and administrative frontend workflows |
+| Aashish | 20243004 | Backend architecture, REST APIs, database models, authentication, registration workflows, and administrative services |
+
+Individual contributions are supported by repository commit history and academic project documentation.
+
+Repository: [EVENTMANAGER on GitHub](https://github.com/Aashish7710/EVENTMANAGER)
+
+Contribution History: [GitHub Contributors](https://github.com/Aashish7710/EVENTMANAGER/graphs/contributors)
+
+---
+
+## 20. Development Guidelines
+
+1. Create a separate branch for each feature or improvement.
+2. Follow consistent JavaScript and React development practices.
+3. Use meaningful commit messages.
+4. Test changes locally before opening a pull request.
+5. Do not commit environment files, private credentials, or sensitive audit evidence.
+6. Document implementation limitations and unresolved defects.
+7. Distinguish proposed functionality from completed and verified implementation.
+
+Example:
+
+```bash
+git checkout -b feature/event-improvement
+```
+
+---
+
+## 21. Acknowledgements
+
+EVENTMANAGER was developed as an academic group project under the Software Engineering and Project Management course.
+
+The project uses open-source frameworks and libraries, including React, Express.js, MongoDB, Mongoose, Vite, Tailwind CSS, and other dependencies listed in the package manifests.
+
+Generative AI tools, including Antigravity and ChatGPT, assisted with documentation, code review, testing infrastructure, debugging guidance, and technical design refinement.
+
+AI-assisted outputs were reviewed and adapted by team members. Executed tests, repository history, and available verification evidence are used to distinguish confirmed results from proposed work.
+
+Detailed AI usage disclosure is included in the academic submission report.
+
+---
+
+## 22. License
+
+The backend package specifies the ISC license in `server/package.json`.
+
+This project was developed for academic purposes.
